@@ -59,6 +59,57 @@
   if (preview.indexOf("casa") !== -1) showCasa();
   if (!preview && readFlag()) showCasa();
 
+  /* Acordeão: um aberto por vez, atalhos e links com # */
+  var ACC_ALIAS = {
+    vagas: "prompt-de-vagas",
+    "prompt-de-vagas": "prompt-de-vagas",
+    mudanca: "lista-espera",
+    "lista-espera": "lista-espera",
+    alemao: "teoria-da-casa",
+    "teoria-da-casa": "teoria-da-casa",
+    casa: "teoria-da-casa",
+    wise: "o-que-eu-uso",
+    "o-que-eu-uso": "o-que-eu-uso"
+  };
+
+  function normalizeHash(raw) {
+    var value = String(raw || "").replace(/^#/, "");
+    try { value = decodeURIComponent(value); } catch (e) {}
+    return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function openAcc(id, doScroll) {
+    var el = document.getElementById(id);
+    if (!el || el.tagName !== "DETAILS") return;
+    el.open = true;
+    if (doScroll) {
+      try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { el.scrollIntoView(true); }
+    }
+  }
+
+  function openFromHash(doScroll) {
+    var id = ACC_ALIAS[normalizeHash(window.location.hash)];
+    if (id) openAcc(id, doScroll);
+  }
+
+  if (preview.indexOf("vagas") !== -1) openAcc("prompt-de-vagas", false);
+  else if (preview.indexOf("obrigado") !== -1) openAcc("lista-espera", false);
+  else if (preview.indexOf("casa") !== -1) openAcc("teoria-da-casa", false);
+  else if (preview.indexOf("wise") !== -1) openAcc("o-que-eu-uso", false);
+  else openFromHash(true);
+
+  window.addEventListener("hashchange", function () { openFromHash(true); });
+
+  document.querySelectorAll("details.acc").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      document.querySelectorAll("details.acc").forEach(function (other) {
+        if (other !== d) other.open = false;
+      });
+    });
+  });
+
   function wire(form, validate, onOk) {
     if (!form) return;
     var btn = form.querySelector('button[type="submit"]');

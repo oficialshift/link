@@ -86,18 +86,21 @@
         </a>
       </div>
 
-      <nav class="chips reveal" aria-label="Atalhos">
-        <a href="#prompt-de-vagas">Vagas</a>
-        <a href="#lista-espera">Mudança</a>
-        <a href="#teoria-da-casa">Alemão</a>
-        <a href="#o-que-eu-uso">Wise</a>
-      </nav>
     </header>
 
     <main id="conteudo">
 
       <!-- 1. PROMPT DE VAGAS: oferta -->
-      <section class="offer reveal" id="prompt-de-vagas" aria-labelledby="offer-title">
+      <details class="acc acc-featured reveal" id="prompt-de-vagas" name="linkbio">
+        <summary class="acc-btn">
+          <span class="acc-ico" aria-hidden="true"><svg class="ic"><use href="#i-cv"/></svg></span>
+          <span class="acc-text">
+            <span class="acc-name">Prompt de Vagas</span>
+            <span class="acc-meta">R$ 27</span>
+          </span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body offer" aria-labelledby="offer-title">
         <div class="offer-top">
           <p class="badge"><svg class="ic" aria-hidden="true"><use href="#i-cv"/></svg>Prompt de Vagas · R$ 27</p>
           <div class="offer-illu" aria-hidden="true">
@@ -239,10 +242,20 @@
         </div>
 
         <a class="btn btn-primary btn-shine btn-lg" href="https://pay.kiwify.com.br/fMEkQhA" rel="noopener noreferrer">Quero o Prompt de Vagas</a>
-      </section>
+        </div>
+      </details>
 
       <!-- 2. LISTA DE ESPERA: Plano de mudança -->
-      <section class="card reveal" id="lista-espera">
+      <details class="acc reveal" id="lista-espera" name="linkbio">
+        <summary class="acc-btn">
+          <span class="acc-ico" aria-hidden="true"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <span class="acc-text">
+            <span class="acc-name">Plano de mudança pra Europa</span>
+            <span class="acc-meta">Lista de espera</span>
+          </span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body card">
         <div class="card-head">
           <div class="card-illu" aria-hidden="true">
             <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -303,10 +316,20 @@
           <p class="thanks-title">Pronto, você entrou na lista.</p>
           <p class="thanks-text">Te aviso primeiro.</p>
         </div>
-      </section>
+        </div>
+      </details>
 
       <!-- 3. TEORIA DA CASA: pede nome e WhatsApp antes de abrir o Doc -->
-      <section class="card reveal" id="teoria-da-casa">
+      <details class="acc reveal" id="teoria-da-casa" name="linkbio">
+        <summary class="acc-btn">
+          <span class="acc-ico" aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></span>
+          <span class="acc-text">
+            <span class="acc-name">Teoria da Casa</span>
+            <span class="acc-meta">Material de alemão grátis</span>
+          </span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body card">
         <div class="card-head">
           <div class="card-illu" aria-hidden="true">
             <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -345,23 +368,26 @@
           <p class="thanks-title">Liberado. Pode abrir.</p>
           <a class="btn btn-primary btn-shine" id="casa-link" href="#" target="_blank" rel="noopener noreferrer">Abrir o material</a>
         </div>
-      </section>
+        </div>
+      </details>
 
       <!-- 4. O QUE EU USO AQUI -->
-      <section class="block" id="o-que-eu-uso" aria-labelledby="uso-title">
-        <h2 class="block-title reveal" id="uso-title">O que eu uso aqui</h2>
-
-        <article class="card reveal">
+      <details class="acc reveal" id="o-que-eu-uso" name="linkbio">
+        <summary class="acc-btn">
+          <span class="wise-badge" aria-hidden="true">
+            <img class="wise-logo" src="wise-logo.svg" width="95" height="24" alt="" />
+          </span>
+          <span class="acc-text">
+            <span class="acc-name">O que eu uso aqui</span>
+            <span class="acc-meta">Wise</span>
+          </span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+        <article class="card card-wise">
           <div class="card-head">
-            <div class="card-illu" aria-hidden="true">
-              <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="42" r="32" fill="#E8C572" fill-opacity="0.08"/>
-                <circle cx="30" cy="42" r="17" fill="#12110F" stroke="#E8C572" stroke-width="1.6"/>
-                <text x="30" y="48" text-anchor="middle" font-size="16" fill="#E8C572" font-family="Georgia, serif">R$</text>
-                <circle cx="90" cy="42" r="17" fill="#12110F" stroke="#E8C572" stroke-width="1.6"/>
-                <text x="90" y="48" text-anchor="middle" font-size="16" fill="#E8C572" font-family="Georgia, serif">€</text>
-                <path d="M52 36h16M63 31l5 5-5 5M68 50H52M57 45l-5 5 5 5" stroke="#C9A15B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <div class="wise-badge wise-badge-lg" aria-hidden="true">
+              <img class="wise-logo" src="wise-logo.svg" width="95" height="24" alt="" />
             </div>
             <div>
               <p class="kicker">Transferência</p>
@@ -386,7 +412,8 @@
           <p class="card-text">Pra buscar trem, ônibus e alguns voos na Europa.</p>
           <a class="btn btn-primary btn-shine" id="omio-link" href="#">Abrir o Omio</a>
         </article>
-      </section>
+        </div>
+      </details>
     </main>
 
     <footer class="foot">

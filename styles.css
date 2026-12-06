@@ -598,3 +598,175 @@ input::placeholder { color: var(--muted-2); }
 }
 
 .how-note{margin:.75rem 0 0;font-size:.9rem;line-height:1.45;opacity:.8;text-align:center}
+
+
+/* Acordeão estilo lista de links */
+.acc {
+  margin: 0 0 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  scroll-margin-top: 12px;
+}
+
+.acc-featured {
+  border-color: rgba(232, 197, 114, 0.5);
+  box-shadow: 0 0 0 1px rgba(232, 197, 114, 0.06), 0 18px 50px rgba(0, 0, 0, 0.35), 0 0 40px rgba(232, 197, 114, 0.1);
+}
+
+.acc-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  background: linear-gradient(180deg, rgba(232, 197, 114, 0.06), transparent 70%);
+}
+
+.acc-btn::-webkit-details-marker,
+.acc-btn::marker {
+  display: none;
+  content: "";
+}
+
+.acc-btn:hover {
+  background: rgba(232, 197, 114, 0.1);
+}
+
+.acc-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.acc-ico {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+
+.acc-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.acc-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.acc-meta {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  font-weight: 700;
+}
+
+.acc-chevron {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  position: relative;
+  color: var(--gold);
+}
+
+.acc-chevron::before,
+.acc-chevron::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.acc-chevron::before {
+  width: 12px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.acc-chevron::after {
+  width: 2px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+}
+
+.acc[open] .acc-chevron::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0.15;
+}
+
+.acc[open] .acc-btn {
+  background: rgba(232, 197, 114, 0.1);
+  border-bottom: 1px solid var(--line);
+}
+
+.acc-body {
+  padding: 4px 0 4px;
+}
+
+.acc .offer,
+.acc .card {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.acc .offer {
+  padding-top: 8px;
+}
+
+.wise-badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 8px 10px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.wise-badge-lg {
+  height: 44px;
+  padding: 10px 12px;
+}
+
+.wise-logo {
+  display: block;
+  width: auto;
+  height: 18px;
+}
+
+.wise-badge-lg .wise-logo {
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-chevron::before,
+  .acc-chevron::after {
+    transition: none;
+  }
+}

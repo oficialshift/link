@@ -9,6 +9,14 @@ Página de links para o Instagram do Felipe. Ainda não está no ar. Só publica
 
 Na cópia plana, `index.html` aponta para `styles.css`, `page.js` e `perfil.jpg` na raiz. Arquivos: index.html, styles.css, page.js, perfil.jpg, README.md.
 
+## Como navega
+
+O hero fica visível. Os quatro blocos começam fechados, no estilo de uma lista de links: toca no botão para abrir o conteúdo, toca de novo para fechar. Só um fica aberto por vez. Atalhos como `#vagas`, `#lista-espera`, `#teoria-da-casa` e `#wise` abrem o bloco certo.
+
+## Logo da Wise
+
+Arquivo `wise-logo.svg` (e na cópia plana, na raiz): logo oficial baixada de https://wise.com/public-resources/assets/logos/wise/brand_logo.svg (assets públicos da própria Wise). Fica num fundo branco no botão e dentro do bloco. Sem hotlink.
+
 ## Blocos (ordem fixa)
 
 1. Prompt de Vagas (R$ 27), oferta completa, checkout Kiwify: https://pay.kiwify.com.br/fMEkQhA (botão no meio e no fim do bloco)
