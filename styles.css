@@ -596,3 +596,5 @@ input::placeholder { color: var(--muted-2); }
   .shell { padding-top: 12px; }
   .hero { margin-left: 0; margin-right: 0; }
 }
+
+.how-note{margin:.75rem 0 0;font-size:.9rem;line-height:1.45;opacity:.8;text-align:center}
