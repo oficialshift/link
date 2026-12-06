@@ -21,8 +21,9 @@
     items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* Envio dos formulários (FormSubmit AJAX, mesma caixa para as duas listas) */
-  var ENDPOINT = "https://formsubmit.co/ajax/felipeferreirasantos1016-tzygpp@mail.grokbot.com";
+  /* Envio dos formulários (Web3Forms, mesma caixa para as duas listas) */
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "1b62c56e-f3b8-496e-ad73-a64fb4e7597f";
   var CASA_DOC = "https://docs.google.com/document/d/1gCmZipmpF6cNVv5TQKNjpQ8TTJjQGlQOrteWpUFe6IA/edit?usp=sharing";
   var CASA_KEY = "casa-liberada";
 
@@ -73,12 +74,15 @@
         return;
       }
 
-      var data = {};
+      var data = {
+        access_key: ACCESS_KEY,
+        from_name: "Link @eufelipe.de"
+      };
       new FormData(form).forEach(function (v, k) {
-        if (k !== "_gotcha") data[k] = String(v).trim();
+        if (k === "_gotcha" || k === "botcheck") return;
+        var key = k === "_subject" ? "subject" : k;
+        data[key] = String(v).trim();
       });
-      data._template = "table";
-      data._captcha = "false";
 
       var original = btn.textContent;
       btn.disabled = true;
@@ -91,7 +95,7 @@
       })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok || String(j.success) === "false") throw new Error("fail");
+            if (!r.ok || j.success !== true) throw new Error("fail");
           });
         })
         .then(onOk)

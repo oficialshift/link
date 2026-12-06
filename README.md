@@ -22,20 +22,18 @@ O hero usa a foto do perfil do Instagram do Felipe (`perfil.jpg`, 150 px, exibid
 
 Para trocar a foto depois, substitua `assets/img/perfil.jpg` na fonte e `perfil.jpg` na raiz da cópia plana (recorte quadrado). Uma foto maior (cerca de 240 px ou mais) fica mais nítida em telas 2x.
 
-## Formulários (FormSubmit)
+## Formulários (Web3Forms)
 
-Os dois formulários usam o mesmo endpoint: https://formsubmit.co/ajax/felipeferreirasantos1016-tzygpp@mail.grokbot.com
+Os dois formulários usam o mesmo endpoint: https://api.web3forms.com/submit, com a access_key no `page.js` (chave pública por desenho). Os e-mails chegam na caixa do bot `felipeferreirasantos1016-tzygpp@mail.grokbot.com`.
 
 As listas são separadas por campo escondido e assunto do e-mail:
 
-| Formulário | origem | _subject |
+| Formulário | origem | subject |
 | --- | --- | --- |
 | Plano de mudança | plano-mudanca | Lista de espera Plano de mudança: novo contato |
 | Teoria da Casa | teoria-da-casa | Teoria da Casa: novo contato |
 
 Teoria da Casa: depois do envio com sucesso, a página mostra "Liberado. Pode abrir." e o botão com o link do Doc. O link do Doc fica só no `page.js` (constante `CASA_DOC`). Um aviso fica salvo no navegador (localStorage) para quem voltar não precisar preencher de novo.
-
-Ativação do FormSubmit: na primeira inscrição real, o FormSubmit manda um e-mail de confirmação para a caixa do bot. É preciso abrir esse e-mail e clicar no link de ativação. Sem isso, as próximas entradas não chegam. Nenhum envio de teste foi feito.
 
 A planilha "Lista de espera - Plano de mudança" existe no Drive do Felipe (cabeçalho pronto), mas não é preenchida sozinha: https://docs.google.com/spreadsheets/d/1L06gVXm3u4LhG6girniKd7xIzXusQVE_-udNAMB9AvI/edit
 
