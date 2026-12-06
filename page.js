@@ -1,0 +1,124 @@
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* Entrada suave ao rolar */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+    );
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* Envio dos formulários (FormSubmit AJAX, mesma caixa para as duas listas) */
+  var ENDPOINT = "https://formsubmit.co/ajax/felipeferreirasantos1016-tzygpp@mail.grokbot.com";
+  var CASA_DOC = "https://docs.google.com/document/d/1gCmZipmpF6cNVv5TQKNjpQ8TTJjQGlQOrteWpUFe6IA/edit?usp=sharing";
+  var CASA_KEY = "casa-liberada";
+
+  var waitForm = document.getElementById("waitlist-form");
+  var waitThanks = document.getElementById("waitlist-thanks");
+  var casaForm = document.getElementById("casa-form");
+  var casaBox = document.getElementById("casa-unlocked");
+  var casaLink = document.getElementById("casa-link");
+
+  function showWaitThanks() {
+    if (waitForm) waitForm.hidden = true;
+    if (waitThanks) waitThanks.hidden = false;
+  }
+
+  function showCasa() {
+    if (casaLink) casaLink.href = CASA_DOC;
+    if (casaForm) casaForm.hidden = true;
+    if (casaBox) casaBox.hidden = false;
+    var txt = document.querySelector("#teoria-da-casa .card-text");
+    if (txt) txt.textContent = "Um prompt grátis pra treinar alemão com o palácio da memória.";
+  }
+
+  function readFlag() {
+    try { return window.localStorage.getItem(CASA_KEY) === "1"; } catch (e) { return false; }
+  }
+  function setFlag() {
+    try { window.localStorage.setItem(CASA_KEY, "1"); } catch (e) {}
+  }
+
+  /* Prévias para revisão, sem enviar nada */
+  var preview = new URLSearchParams(window.location.search).get("preview") || "";
+  if (preview.indexOf("obrigado") !== -1) showWaitThanks();
+  if (preview.indexOf("casa") !== -1) showCasa();
+  if (!preview && readFlag()) showCasa();
+
+  function wire(form, validate, onOk) {
+    if (!form) return;
+    var btn = form.querySelector('button[type="submit"]');
+    var err = form.querySelector(".form-error");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (err) err.hidden = true;
+      var honey = form.elements._gotcha;
+      if (honey && honey.value) return;
+      if (!form.reportValidity()) return;
+      if (!validate(form)) {
+        if (err) { err.textContent = "Confere os campos e tenta de novo."; err.hidden = false; }
+        return;
+      }
+
+      var data = {};
+      new FormData(form).forEach(function (v, k) {
+        if (k !== "_gotcha") data[k] = String(v).trim();
+      });
+      data._template = "table";
+      data._captcha = "false";
+
+      var original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || String(j.success) === "false") throw new Error("fail");
+          });
+        })
+        .then(onOk)
+        .catch(function () {
+          if (err) { err.textContent = "Não consegui enviar. Tenta de novo em instantes."; err.hidden = false; }
+          btn.disabled = false;
+          btn.textContent = original;
+        });
+    });
+  }
+
+  wire(
+    waitForm,
+    function (f) {
+      return !!f.querySelector('input[name="situacao"]:checked') && f.elements.nome.value.trim() && f.elements.contato.value.trim();
+    },
+    showWaitThanks
+  );
+
+  wire(
+    casaForm,
+    function (f) {
+      return f.elements.nome.value.trim().length > 0 && f.elements.whatsapp.value.replace(/\D/g, "").length >= 8;
+    },
+    function () {
+      setFlag();
+      showCasa();
+    }
+  );
+})();
