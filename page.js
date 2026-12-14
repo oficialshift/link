@@ -101,12 +101,29 @@
 
   window.addEventListener("hashchange", function () { openFromHash(true); });
 
+  /* Contador (GoatCounter): conta quando a pessoa abre cada bloco. Nunca quebra a página. */
+  var ACC_EVENT = {
+    "prompt-de-vagas": "bio-abre-vagas",
+    "lista-espera": "bio-abre-lista",
+    "teoria-da-casa": "bio-abre-casa",
+    "o-que-eu-uso": "bio-abre-wise"
+  };
+  function trackOpen(id) {
+    try {
+      var name = ACC_EVENT[id];
+      if (name && window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: name, event: true });
+      }
+    } catch (e) {}
+  }
+
   document.querySelectorAll("details.acc").forEach(function (d) {
     d.addEventListener("toggle", function () {
       if (!d.open) return;
       document.querySelectorAll("details.acc").forEach(function (other) {
         if (other !== d) other.open = false;
       });
+      trackOpen(d.id);
     });
   });
 
